@@ -12,6 +12,11 @@ ALTER TABLE draft2024       RENAME COLUMN "Amateur Team" TO "amateur_team";
 ALTER TABLE players         RENAME COLUMN "Team"         TO "team";
 ALTER TABLE goalie          RENAME COLUMN "Team"         TO "team";
 
+-- Строки со средними по лиге — не команда и не игрок
+DELETE FROM team_statistics WHERE "team" = 'League Average';
+DELETE FROM players WHERE "Player" = 'League Average';
+DELETE FROM goalie  WHERE "Player" = 'League Average';
+
 -- Звёздочка в названии означает выход в плей-офф — убираем
 UPDATE team_statistics SET "team" = replace("team", '*', '');
 
@@ -29,7 +34,7 @@ FROM (VALUES
     ('NYR', 'New York Rangers'),    ('OTT', 'Ottawa Senators'),       ('PHI', 'Philadelphia Flyers'),
     ('PIT', 'Pittsburgh Penguins'), ('SJS', 'San Jose Sharks'),       ('SEA', 'Seattle Kraken'),
     ('STL', 'St. Louis Blues'),     ('TBL', 'Tampa Bay Lightning'),   ('TOR', 'Toronto Maple Leafs'),
-    ('UTA', 'Utah Hockey Club'),    ('VAN', 'Vancouver Canucks'),     ('VGK', 'Vegas Golden Knights'),
+    ('UTA', 'Utah Hockey Club'),    ('VAN', 'Vancouver Canucks'),     ('VEG', 'Vegas Golden Knights'),
     ('WSH', 'Washington Capitals'), ('WPG', 'Winnipeg Jets')
 ) AS v(abbr, name)
 WHERE team_statistics."team" = v.name;
@@ -44,6 +49,7 @@ WHERE ts."team" = c."team";
 
 -- Строки-суммы за несколько клубов (2TM, 3TM) дублируют данные
 DELETE FROM players WHERE "team" IN ('2TM', '3TM');
+DELETE FROM goalie  WHERE "team" IN ('2TM', '3TM');
 
 -- Первичные ключи
 ALTER TABLE team_statistics ADD PRIMARY KEY (team_abbr);

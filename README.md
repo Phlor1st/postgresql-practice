@@ -52,7 +52,7 @@
 
 | № | Задание | Файл |
 |---|---|---|
-| — | Импорт CSV, очистка данных, первичные ключи | `nhl/01_schema.sql`, `nhl/02_import.sql`, `nhl/03_cleanup_keys.sql` |
+| — | Импорт статистики сезона 2024/25 из CSV (`nhl/data/`), очистка данных, первичные ключи | `nhl/01_schema.sql`, `nhl/02_import.sql`, `nhl/03_cleanup_keys.sql` |
 | 4-1 | Целостность данных при вставке, удалении и обновлении: ON DELETE / ON UPDATE CASCADE | `nhl/04_foreign_keys_cascade.sql` |
 | 4-2 | Связи 1:1, 1:N, M:N | `nhl/04_foreign_keys_cascade.sql` |
 | 4-3 | Избыточность: неатомарный столбец и рассогласование копий данных | `nhl/04_foreign_keys_cascade.sql` |
@@ -70,7 +70,8 @@
 
 | № | Задание | Файл |
 |---|---|---|
-| 6-1 | Взаимная блокировка трёх транзакций | `nhl/08_transactions_deadlock.sql` |
+| 6-1 а | Взаимная блокировка трёх транзакций из консоли | `nhl/08_transactions_deadlock.sql` |
+| 6-1 б | Взаимная блокировка из приложения: Python (psycopg) и C++ (libpqxx), два потока | `nhl/deadlock_app/` |
 | 6-2 | Процедура и триггеры: транзакции и SAVEPOINT, зацикливание, рекурсия | `nhl/07_playoff_plpgsql.sql` |
 | 6-3 | Дерево каталога: вставка, удаление и перемещение узлов, поиск с путём до корня | `nhl/06_hierarchy_recursive.sql` |
 | 6-4 | История изменений задач, откат к предыдущей редакции, удаление и восстановление | `bugtracker/08_history_soft_delete.sql` |
@@ -83,4 +84,10 @@ cd bugtracker
 for f in 0*.sql; do psql -d bugtracker -f "$f"; done
 ```
 
-Для `nhl/` CSV-файлы со статистикой нужно положить в `nhl/data/`: в репозиторий они не входят. Файлы `nhl/06`–`nhl/08` от данных не зависят и запускаются отдельно.
+```bash
+createdb nhl
+cd nhl
+for f in 0*.sql; do psql -d nhl -f "$f"; done
+```
+
+Демонстрация блокировки из приложения: выполнить `nhl/deadlock_app/setup.sql`, указать параметры подключения в начале `deadlock_demo.py` и запустить `python deadlock_demo.py` (нужен `pip install "psycopg[binary]"`). Вариант на C++ собирается командой из комментария в `deadlock_demo.cpp`.

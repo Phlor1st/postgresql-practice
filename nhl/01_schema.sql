@@ -48,7 +48,7 @@ CREATE TABLE nhl_raw."capitans" (
 
 CREATE TABLE nhl_raw."players" (
   "Rk" smallint,
-  "Player" varchar(10),
+  "Player" varchar(100),
   "Age" smallint,
   "Team" varchar(100),
   "Pos" varchar(10),
@@ -66,7 +66,7 @@ CREATE TABLE nhl_raw."players" (
   "PP" smallint,
   "SH" smallint,
   "SOG" smallint, -- броски в створ
-  "SPCT" numeric(3,1), -- голы от бросков
+  "SPCT" numeric(4,1), -- голы от бросков
   "TSA" smallint, -- попытки бросков
   "TOI" text, -- время на льду суммарное
   "ATOI" text, -- среднее за игру время
@@ -105,7 +105,7 @@ CREATE TABLE nhl_raw."goalie" (
   "GA%-" smallint,
   "GSAA" numeric(4,2),
   "GAA/A" numeric(4,2),
-  "GPS" numeric(3,2),
+  "GPS" numeric(4,2),
   "G" smallint,
   "A" smallint,
   "PTS" smallint,
@@ -146,7 +146,7 @@ CREATE TABLE nhl_raw."draft2024" (
   "T/O" smallint,
   "SV%" numeric(3,2),
   "GAA" numeric(3,2),
-  "PS" numeric(3,2),
+  "PS" numeric(4,2),
   "player_id" varchar(100)
 );
 
